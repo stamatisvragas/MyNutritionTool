@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2.2cm 2cm 2.5cm 2cm;
+    @bottom-center {
+      content: "Pro Nutrition Engine — Design Brief · σελ. " counter(page);
+      font-family: 'DejaVu Sans', sans-serif;
+      font-size: 9pt;
+      color: #94a3b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DejaVu Sans', sans-serif;
+    color: #1e293b;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .cover {
+    page-break-after: always;
+    padding-top: 8cm;
+  }
+  .cover-eyebrow {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #16a34a;
+    font-weight: 700;
+    margin-bottom: 16pt;
+  }
+  .cover h1 {
+    font-size: 38pt;
+    margin: 0 0 12pt 0;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .cover h2 {
+    font-size: 16pt;
+    color: #475569;
+    font-weight: 400;
+    margin: 0 0 60pt 0;
+    line-height: 1.35;
+  }
+  .cover-meta {
+    margin-top: 100pt;
+    padding-top: 16pt;
+    border-top: 2px solid #16a34a;
+    font-size: 10pt;
+    color: #475569;
+  }
+  .cover-meta strong { color: #0f172a; }
+  h1.section {
+    font-size: 22pt;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 4pt;
+    page-break-before: always;
+    padding-top: 8pt;
+  }
+  h1.section + .section-sub {
+    color: #16a34a;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9pt;
+    margin-bottom: 20pt;
+  }
+  h2 { font-size: 14pt; color: #0f172a; margin-top: 22pt; margin-bottom: 8pt; }
+  h3 { font-size: 12pt; color: #16a34a; margin-top: 16pt; margin-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .callout {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 12pt 14pt;
+    margin: 14pt 0;
+    border-radius: 4pt;
+  }
+  .callout-title {
+    font-weight: 700;
+    color: #14532d;
+    margin-bottom: 4pt;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .warning {
+    background: #fef9c3;
+    border-left: 4px solid #ca8a04;
+    padding: 10pt 14pt;
+    margin: 12pt 0;
+    border-radius: 4pt;
+    font-size: 10pt;
+  }
+  .screen {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6pt;
+    padding: 14pt 16pt;
+    margin: 12pt 0;
+    page-break-inside: avoid;
+  }
+  .screen-title { font-size: 12pt; font-weight: 700; color: #0f172a; margin: 0 0 8pt 0; }
+  .screen-purpose { font-style: italic; color: #64748b; font-size: 10pt; margin-bottom: 10pt; }
+  .screen ul { margin: 4pt 0; padding-left: 18pt; }
+  .screen li { margin: 3pt 0; font-size: 10pt; }
+  ul { padding-left: 20pt; }
+  li { margin: 4pt 0; }
+  .tags { margin: 6pt 0; }
+  .tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2pt 8pt;
+    border-radius: 10pt;
+    font-size: 9pt;
+    margin-right: 4pt;
+    margin-bottom: 3pt;
+    font-weight: 500;
+  }
+  .tag.critical { background: #fee2e2; color: #991b1b; }
+  .tag.unique { background: #fef3c7; color: #854d0e; }
+  .persona {
+    display: table;
+    width: 100%;
+    margin: 16pt 0;
+    background: #fafafa;
+    border-radius: 6pt;
+    overflow: hidden;
+  }
+  .persona-icon {
+    display: table-cell;
+    width: 60pt;
+    background: #16a34a;
+    color: white;
+    font-size: 30pt;
+    text-align: center;
+    vertical-align: middle;
+    padding: 14pt;
+  }
+  .persona-body {
+    display: table-cell;
+    padding: 12pt 16pt;
+    vertical-align: top;
+  }
+  .persona-name { font-weight: 700; font-size: 11pt; color: #0f172a; }
+  .persona-role { color: #64748b; font-size: 10pt; margin-bottom: 6pt; }
+  table.constraint-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+    font-size: 10pt;
+  }
+  table.constraint-table th {
+    background: #16a34a;
+    color: white;
+    text-align: left;
+    padding: 6pt 8pt;
+    font-weight: 600;
+  }
+  table.constraint-table td {
+    padding: 6pt 8pt;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  .quote {
+    font-style: italic;
+    color: #475569;
+    border-left: 3px solid #cbd5e1;
+    padding-left: 14pt;
+    margin: 12pt 0;
+    font-size: 10.5pt;
+  }
+  .toc { margin: 40pt 0; }
+  .toc-item { display: table; width: 100%; margin-bottom: 6pt; }
+  .toc-num { display: table-cell; width: 30pt; color: #16a34a; font-weight: 700; }
+  .toc-title { display: table-cell; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Design Brief</div>
+  <h1>Pro Nutrition Engine</h1>
+  <h2>Σχεδιασμός nutrition module για κλινικούς διαιτολόγους εντός της πλατφόρμας NGS</h2>
+  <div class="cover-meta">
+    <strong>Από:</strong> Σταμάτης Βράγκας — κλινικός διαιτολόγος, product owner<br>
+    <strong>Για:</strong> Σχεδιαστικό brief του nutrition module<br>
+    <strong>Stack:</strong> Πρέπει να σέβεται το υπάρχον design system του NGS<br>
+    <strong>Στόχος:</strong> Καθαρό, ιατρικά αξιόπιστο, γρήγορο στη χρήση
+  </div>
+</div>
+
+<h1 class="section">Περιεχόμενα</h1>
+<div class="section-sub">Τι θα βρεις σε αυτό το έγγραφο</div>
+<div class="toc">
+  <div class="toc-item"><span class="toc-num">1.</span><span class="toc-title">Το προϊόν σε μία πρόταση</span></div>
+  <div class="toc-item"><span class="toc-num">2.</span><span class="toc-title">Ο χρήστης</span></div>
+  <div class="toc-item"><span class="toc-num">3.</span><span class="toc-title">Τα βασικά screens</span></div>
+  <div class="toc-item"><span class="toc-num">4.</span><span class="toc-title">Κρίσιμα UX patterns</span></div>
+  <div class="toc-item"><span class="toc-num">5.</span><span class="toc-title">Σχεδιαστικοί περιορισμοί &amp; tone</span></div>
+  <div class="toc-item"><span class="toc-num">6.</span><span class="toc-title">Τι θεωρείται «ταυτότητα» του module</span></div>
+</div>
+
+<h1 class="section">1. Το προϊόν σε μία πρόταση</h1>
+<div class="section-sub">Τι κάνει το nutrition module</div>
+<p>Είναι ένα <strong>εργαλείο σχεδίασης εξατομικευμένων διαιτολογίων</strong> για κλινικούς διαιτολόγους. Ο διαιτολόγος εισάγει τα στοιχεία ενός πελάτη (βάρος, ύψος, στόχος, ιατρικό ιστορικό), επιλέγει τις παθήσεις του (διαβήτης, υπέρταση, χοληστερίνη, νεφρά κ.λπ.) και η εφαρμογή <strong>παράγει εβδομαδιαίο πλάνο 7 ημερών με αυτόματα φιλτραρισμένα τρόφιμα</strong> ασφαλή για τις συγκεκριμένες παθήσεις.</p>
+<p>Στη συνέχεια, το πλάνο <strong>επεξεργάζεται χειροκίνητα</strong> (αλλαγή τροφίμων, ποσοτήτων, αντικατάσταση γευμάτων) και <strong>εξάγεται ως PDF</strong> με ομαδοποιημένη λίστα σούπερ μάρκετ που θα δοθεί στον πελάτη.</p>
+<div class="callout">
+  <div class="callout-title">Η μεγάλη ιδέα</div>
+  Στα ανταγωνιστικά λογισμικά, ο διαιτολόγος γράφει «150g κοτόπουλο» και ο πελάτης πρέπει να το ζυγίσει. Εδώ ο διαιτολόγος βλέπει <strong>«1 μερίδα Κοτόπουλο Στήθος (150g)»</strong> και ο πελάτης απλώς αγοράζει «3 κεσεδάκια γιαούρτι» αντί «540 γραμμάρια γιαούρτι». Πρακτικότητα = συμμόρφωση.
+</div>
+
+<h1 class="section">2. Ο χρήστης</h1>
+<div class="section-sub">Ποιος θα χρησιμοποιεί το module καθημερινά</div>
+<div class="persona">
+  <div class="persona-icon">👨‍⚕️</div>
+  <div class="persona-body">
+    <div class="persona-name">Κλινικός Διαιτολόγος</div>
+    <div class="persona-role">Ιδιωτική πρακτική ή κλινική</div>
+    <p style="margin: 0; font-size: 10pt; color: #475569;">Βλέπει 6-12 πελάτες την ημέρα. Κάθε πελάτης χρειάζεται διαιτολόγιο σε 15-20 λεπτά μετά την επίσκεψη. Έχει υπόψη του ιατρικές συνθήκες, αλλεργίες, στόχους, και προτιμήσεις.</p>
+  </div>
+</div>
+
+<h3>Σε τι πιέσεις δουλεύει</h3>
+<ul>
+  <li><strong>Χρόνος.</strong> Δεν προλαβαίνει να σκέφτεται διαιτολόγιο από το μηδέν για κάθε πελάτη. Χρειάζεται γρήγορες προτάσεις και έξυπνες αυτοματοποιήσεις.</li>
+  <li><strong>Ιατρική ευθύνη.</strong> Αν προτείνει λάθος τρόφιμο σε νεφροπαθή, υπάρχει νομικό και ηθικό ρίσκο. Το UI πρέπει να εμπνέει εμπιστοσύνη και να αποτρέπει λάθη.</li>
+  <li><strong>Επικοινωνία με τον πελάτη.</strong> Το παραδοτέο PDF είναι το πρόσωπο της δουλειάς του — πρέπει να φαίνεται επαγγελματικό και να είναι εύκολο να ακολουθηθεί.</li>
+</ul>
+
+<h3>Τι περιμένει από το UI</h3>
+<ul>
+  <li><strong>Πληροφορία πυκνή αλλά καθαρή.</strong> Πολλά δεδομένα (μακρο-/μικρο-θρεπτικά, παθήσεις) σε λίγη οθόνη, χωρίς θόρυβο.</li>
+  <li><strong>Γρήγορο</strong> δημιουργία πλάνου σε λιγότερο από 1 λεπτό.</li>
+  <li><strong>Συμμετρία και rhythm</strong> για να ξεχωρίζει η μια ημέρα από την άλλη χωρίς να κουράζει.</li>
+</ul>
+<div class="quote">«Δεν θέλω άλλη εφαρμογή με 50 κουμπιά. Θέλω μια εφαρμογή που να μου δίνει το επόμενο βήμα.»</div>
+
+<h1 class="section">3. Τα βασικά screens</h1>
+<div class="section-sub">Τι πρέπει να σχεδιαστεί</div>
+<p>Το module αποτελείται από <strong>7 κύρια screens</strong>. Ο διαιτολόγος ξεκινά από το αριστερό sidebar (στοιχεία πελάτη) και διασχίζει το flow γραμμικά.</p>
+
+<div class="screen">
+  <div class="screen-title">Screen 1 — Στοιχεία Πελάτη (Sidebar)</div>
+  <div class="screen-purpose">Πάντα ορατό. Compact form με τα δεδομένα του πελάτη.</div>
+  <div class="tags"><span class="tag">Sidebar</span><span class="tag">Always visible</span><span class="tag">Compact</span></div>
+  <strong>Στοιχεία που εμφανίζονται:</strong>
+  <ul>
+    <li>Επιλογή πελάτη από dropdown (autocomplete σε &gt;50 πελάτες)</li>
+    <li>Φύλο, ηλικία, βάρος, ύψος, % σωματικό λίπος</li>
+    <li>Επίπεδο δραστηριότητας</li>
+    <li>Στόχοι: θερμίδες, πρωτεΐνη (g/kg), λιπαρά (%)</li>
+    <li>Ιατρικό ιστορικό (textarea)</li>
+    <li>Αποφυγές / αλλεργίες (textarea)</li>
+    <li>Κουμπιά: «Αποθήκευση Πελάτη», «Νέος Πελάτης»</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 2 — Κλινικό Προφίλ &amp; Παθήσεις</div>
+  <div class="screen-purpose">Επιλογή των παθήσεων του πελάτη. Φιλτράρει αυτόματα τη βάση τροφίμων.</div>
+  <div class="tags"><span class="tag critical">Κρίσιμο</span><span class="tag">10 κατηγορίες</span><span class="tag">65 παθήσεις</span></div>
+  <strong>Στοιχεία:</strong>
+  <ul>
+    <li>Πεδίο αναζήτησης (π.χ. «διαβήτης»)</li>
+    <li>Παθήσεις ομαδοποιημένες σε 10 κατηγορίες με icons:
+      <ul>
+        <li>🔬 Μεταβολικά &amp; Ενδοκρινικά (9)</li>
+        <li>❤️ Καρδιαγγειακά (5)</li>
+        <li>🫁 Γαστρεντερικά (9)</li>
+        <li>🟡 Ηπατικά &amp; Παγκρεατικά (6)</li>
+        <li>🫘 Νεφρικά (6)</li>
+        <li>🦴 Ανοσολογικά &amp; Μυοσκελετικά (3)</li>
+        <li>🎗️ Ογκολογία (2)</li>
+        <li>🌾 Αλλεργίες &amp; Δυσανεξίες (8)</li>
+        <li>⚕️ Ειδικές / Μετεγχειρητικές (6)</li>
+        <li>🟢 Διατροφικές Καταστάσεις (12)</li>
+      </ul>
+    </li>
+    <li>Multi-select chips για κάθε κατηγορία</li>
+    <li><strong>Alert area</strong> για αντιφάσεις (όταν 2 παθήσεις «μάχονται», εμφανίζεται warning)</li>
+    <li>Preview του clinical block (συμπτυσσόμενο) που θα σταλεί στο AI</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 3 — Δημιουργία Πλάνου (το «μαγικό» button)</div>
+  <div class="screen-purpose">3-4 κουμπιά που γεννούν πλάνο μέσω AI.</div>
+  <div class="tags"><span class="tag unique">AI-powered</span><span class="tag">Hero action</span></div>
+  <strong>Στοιχεία:</strong>
+  <ul>
+    <li><strong>🤖 7 Ημερών</strong> — εβδομαδιαίο πλάνο σε ~30 δευτερόλεπτα (κύριο CTA)</li>
+    <li><strong>📅 Μία Ημέρα</strong> — γέννηση μίας μόνο ημέρας (πιο γρήγορο)</li>
+    <li><strong>🍽️ AI Γεύματος</strong> — γέννηση ενός μόνο γεύματος (π.χ. αν λείπει το πρωινό της Πέμπτης)</li>
+    <li>Πεδίο «Επιπλέον οδηγίες» (textarea) — π.χ. «μεσογειακή κουζίνα», «αποφεύγει ψάρι»</li>
+    <li>Loading state που εξηγεί τι κάνει το AI («αναλύω παθήσεις...», «επιλέγω τρόφιμα...»)</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 4 — Επεξεργασία Πλάνου (η κύρια οθόνη)</div>
+  <div class="screen-purpose">Όπου ο διαιτολόγος περνά τον περισσότερο χρόνο. Πίνακας 7×5.</div>
+  <div class="tags"><span class="tag critical">Κύρια οθόνη</span><span class="tag">Edit-heavy</span><span class="tag">7 ημέρες × 5 γεύματα</span></div>
+  <strong>Στοιχεία:</strong>
+  <ul>
+    <li>Πίνακας: rows = ημέρες (Δευτέρα-Κυριακή), columns = γεύματα (Πρωινό, Δεκατιανό, Μεσημεριανό, Απογευματινό, Βραδινό)</li>
+    <li>Κάθε κελί δείχνει 3-5 τρόφιμα ως bullet list:
+      <ul>
+        <li>«• 1 κεσεδάκι Γιαούρτι 2% (200g)»</li>
+        <li>«• 1 κουταλιά σούπας Μέλι (20g)»</li>
+        <li>«• 1 χούφτα Καρύδια (30g)»</li>
+      </ul>
+    </li>
+    <li>Συνολικές θερμίδες &amp; macros (P/C/F) ανά γεύμα και ανά ημέρα</li>
+    <li><strong>Inline edit:</strong> κλικ σε ένα τρόφιμο → άνοιγμα editor με:
+      <ul>
+        <li>Dropdown για αλλαγή τροφίμου</li>
+        <li>Stepper με +/− κουμπιά (αλλάζει σε «τεμάχια» ή «γραμμάρια» ανάλογα)</li>
+        <li>Πραγματικός χρόνος υπολογισμός θερμίδων</li>
+        <li>«🔄 Εναλλακτικά τρόφιμα» (παρόμοια macros)</li>
+        <li>«❌ Διαγραφή»</li>
+      </ul>
+    </li>
+    <li>Tabs «Εστίαση»: ο διαιτολόγος μπορεί να επικεντρωθεί σε μία ημέρα/γεύμα</li>
+    <li><strong>Variety alerts:</strong> αν ένα τρόφιμο εμφανίζεται &gt;4 φορές την εβδομάδα, ειδοποίηση</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 5 — Εξαγωγή PDF</div>
+  <div class="screen-purpose">Το παραδοτέο για τον πελάτη. Πρέπει να είναι «δουλειά γραφείου».</div>
+  <div class="tags"><span class="tag critical">Παραδοτέο</span><span class="tag">Brand-aware</span></div>
+  <strong>Δομή του PDF:</strong>
+  <ul>
+    <li><strong>Header:</strong> Logo διαιτολόγου, όνομα, στοιχεία επικοινωνίας, ημερομηνία</li>
+    <li><strong>Πίνακας πλάνου:</strong> 7 ημέρες × 5 γεύματα με τρόφιμα και ποσότητες</li>
+    <li><strong>Σύνολα:</strong> θερμίδες/macros ανά ημέρα</li>
+    <li><strong>Λίστα Σούπερ Μάρκετ:</strong> ομαδοποιημένη ανά κατηγορία με checkboxes — π.χ. «☐ Γιαούρτι: 3 κεσεδάκια (600g)»</li>
+    <li><strong>Σημειώσεις:</strong> οδηγίες για τον πελάτη (νερό, ώρες γευμάτων κ.λπ.)</li>
+  </ul>
+  <strong>Sidebar UI:</strong>
+  <ul>
+    <li>Επιλογή layout: Έξυπνη ομαδοποιημένη ή Απλή αλφαβητική</li>
+    <li>Toggle: συμπερίληψη μικρο-θρεπτικών</li>
+    <li>Επιλογή brand (αν ο διαιτολόγος έχει πολλά brands/clinics)</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 6 — Templates &amp; Συνταγές</div>
+  <div class="screen-purpose">Επαναχρησιμοποιήσιμα πλάνα και custom συνταγές.</div>
+  <div class="tags"><span class="tag">Productivity</span><span class="tag">Library</span></div>
+  <strong>Templates browser:</strong>
+  <ul>
+    <li>Κάρτες με score 0-100 για κάθε template (πόσο ταιριάζει στον τρέχοντα πελάτη)</li>
+    <li>Color-coded borders: πράσινο (≥70), πορτοκαλί (≥40), γκρι (&lt;40)</li>
+    <li>Metadata: τύπος διατροφής, θερμίδες/ημέρα, παθήσεις, audience</li>
+    <li>Φίλτρα: cuisine, audience</li>
+    <li>Δύο κουμπιά: «Φόρτωση αυτούσιο» και «Φόρτωση + Auto-scale στις θερμίδες του πελάτη»</li>
+  </ul>
+  <strong>Recipe builder:</strong>
+  <ul>
+    <li>Φόρμα: όνομα, μερίδες, υλικά (multi-row με quantity)</li>
+    <li>Αυτόματος υπολογισμός macros</li>
+    <li>Αποθήκευση ως «τρόφιμο» που μπορεί να επιλεγεί σε πλάνο</li>
+  </ul>
+</div>
+
+<div class="screen">
+  <div class="screen-title">Screen 7 — Παρακολούθηση Συμμόρφωσης (Adherence)</div>
+  <div class="screen-purpose">Ο πελάτης logs τι έφαγε. Ο διαιτολόγος βλέπει αν ακολουθεί.</div>
+  <div class="tags"><span class="tag">Long-term</span><span class="tag">Engagement</span></div>
+  <ul>
+    <li>Ημερολόγιο με ημέρες όπου έγινε logging</li>
+    <li>Score 0-100% συμμόρφωσης ανά ημέρα</li>
+    <li>Streak counter («10 διαδοχικές ημέρες ✨»)</li>
+    <li>Γραφήματα τάσης (θερμίδες, macros, βάρος)</li>
+    <li>Badges/achievements για κίνητρο</li>
+  </ul>
+</div>
+
+<h1 class="section">4. Κρίσιμα UX patterns</h1>
+<div class="section-sub">Σημεία που κάνουν τη διαφορά</div>
+
+<h3>4.1 Unit-aware quantity inputs</h3>
+<p>Αυτό είναι <strong>η μεγαλύτερη καινοτομία</strong> του module. Όλα τα γνωστά λογισμικά (Cronometer, MyFitnessPal, ακόμα και επαγγελματικά) δουλεύουν σε γραμμάρια. Εμείς έχουμε <strong>«έξυπνες μονάδες»</strong>:</p>
+<ul>
+  <li>Αυγό → «τεμάχια» (όχι γραμμάρια)</li>
+  <li>Γιαούρτι → «κεσεδάκια»</li>
+  <li>Ψωμί → «φέτες»</li>
+  <li>Ελαιόλαδο → «κουταλιές σούπας»</li>
+  <li>Κοτόπουλο → «μερίδες»</li>
+</ul>
+<p>Το input field πρέπει να αλλάζει label/step ανάλογα με το τρόφιμο. Όταν δεν υπάρχει φυσική μονάδα (π.χ. σπανάκι ωμό), επιστρέφει σε γραμμάρια. Σε κάθε γραμμή φαίνονται και τα δύο: <em>«1 κεσεδάκι (200g)»</em>.</p>
+<div class="callout">
+  <div class="callout-title">Visual challenge για τη γραφίστρια</div>
+  Πώς θα δείξεις την εναλλαγή «τεμάχια ↔ γραμμάρια» χωρίς ο διαιτολόγος να μπερδεύεται; Το input πρέπει να φαίνεται «έξυπνο» αλλά και προβλέψιμο.
+</div>
+
+<h3>4.2 Shopping list με συσκευασίες</h3>
+<p>Στη λίστα σούπερ μάρκετ, αν η εβδομαδιαία ποσότητα είναι πολλαπλάσιο μιας συσκευασίας, εμφανίζεται έτσι:</p>
+<ul>
+  <li>540g γιαούρτι → <strong>«3 κεσεδάκια (540g)»</strong></li>
+  <li>6 αυγά → <strong>«6 τεμάχια»</strong> (όχι 360g)</li>
+  <li>1.5 κιλά κοτόπουλο → <strong>«1.5 κιλό»</strong></li>
+</ul>
+
+<h3>4.3 Συνδυασμός macros + clinical</h3>
+<p>Σε κάθε γραμμή τροφίμου, πρέπει να είναι ξεκάθαρο:</p>
+<ul>
+  <li>Θερμίδες (πιο prominent)</li>
+  <li>Macros P/C/F (compact, μικρότερα)</li>
+  <li>Clinical flags (αν υπάρχει πάθηση: π.χ. 🟢 OK / 🟡 προσοχή / 🔴 αποφυγή)</li>
+</ul>
+
+<h3>4.4 Loading states με personality</h3>
+<p>Όταν το AI παράγει πλάνο, παίρνει 20-40 δευτερόλεπτα. Αυτός ο χρόνος δεν πρέπει να φαίνεται κενός. Παραδείγματα μηνυμάτων:</p>
+<ul>
+  <li>«🔬 Αναλύω τις παθήσεις...»</li>
+  <li>«🥦 Επιλέγω τρόφιμα...»</li>
+  <li>«⚖️ Ζυγίζω τις ποσότητες...»</li>
+  <li>«📋 Φτιάχνω το πλάνο σου...»</li>
+</ul>
+
+<h3>4.5 Mobile vs Desktop</h3>
+<p><strong>Desktop-first.</strong> Ο διαιτολόγος δουλεύει σε υπολογιστή. Mobile responsive ναι, αλλά η πρωτεύουσα εμπειρία είναι σε wide screen (1440×900+). Το NGS πιθανώς έχει ήδη responsive πατρόν — ακολούθα τα.</p>
+
+<h1 class="section">5. Σχεδιαστικοί περιορισμοί &amp; tone</h1>
+<div class="section-sub">Τι ΠΡΕΠΕΙ και τι ΔΕΝ ΠΡΕΠΕΙ</div>
+
+<table class="constraint-table">
+  <tr><th>Διάσταση</th><th>ΝΑΙ</th><th>ΟΧΙ</th></tr>
+  <tr>
+    <td><strong>Tone</strong></td>
+    <td>Επαγγελματικό, ιατρικά σοβαρό, ήρεμο</td>
+    <td>Παιχνιδιάρικο, fitness-bro, «ZEN wellness»</td>
+  </tr>
+  <tr>
+    <td><strong>Χρώματα</strong></td>
+    <td>Πράσινο (φυσικό, υγεία), neutrals, ελαφρύ μπεζ/cream, ίσως μπλε για clinical</td>
+    <td>Έντονα κόκκινα, neon, instagram-style gradients</td>
+  </tr>
+  <tr>
+    <td><strong>Typography</strong></td>
+    <td>Καθαρό sans-serif (όπως ορίζει το NGS), serif headings αν ταιριάζει</td>
+    <td>Calligraphy, handwritten, διακοσμητικά</td>
+  </tr>
+  <tr>
+    <td><strong>Iconography</strong></td>
+    <td>Outline / minimal, ίσως food emojis σε καίρια σημεία</td>
+    <td>3D illustrations, cartoonish, mascots</td>
+  </tr>
+  <tr>
+    <td><strong>Density</strong></td>
+    <td>Πυκνή πληροφορία σε λίγη οθόνη (data-heavy UI)</td>
+    <td>Hero sections με μεγάλο empty space</td>
+  </tr>
+  <tr>
+    <td><strong>Animation</strong></td>
+    <td>Subtle hover states, smooth transitions</td>
+    <td>Bouncy, attention-grabbing, distracting</td>
+  </tr>
+</table>
+
+<div class="warning">
+  <strong>Σημαντικό:</strong> Το module εντάσσεται στο NGS, οπότε χρώματα, fonts, spacing rules έρχονται από το NGS design system. Το παραπάνω είναι <em>aesthetic guidance</em> ώστε αν επεκταθεί κάποιο component (π.χ. unit-aware input), να ταιριάζει στο πνεύμα του module.
+</div>
+
+<h1 class="section">6. Τι θεωρείται «ταυτότητα» του module</h1>
+<div class="section-sub">Τα στοιχεία που το κάνουν αναγνωρίσιμο</div>
+
+<p>Αν ένας χρήστης του NGS έβλεπε ένα στιγμιότυπο, τι θα τον έκανε να πει <em>«ναι, αυτό είναι το nutrition module»</em>;</p>
+
+<h3>Σήμα 1 — Η πρακτική μονάδα</h3>
+<p>Παντού όπου εμφανίζεται ποσότητα, είναι σε δύο επίπεδα: <strong>«1 κεσεδάκι (200g)»</strong>. Αυτό το pattern επαναλαμβάνεται σε:</p>
+<ul>
+  <li>Γραμμές γευμάτων στο πλάνο</li>
+  <li>Λίστα σούπερ μάρκετ</li>
+  <li>Manual edit inputs</li>
+  <li>PDF export</li>
+</ul>
+
+<h3>Σήμα 2 — Clinical-aware data visualization</h3>
+<p>Σε αντίθεση με fitness apps, εδώ τα macros συνοδεύονται από clinical context. Π.χ. αν ο πελάτης έχει νεφρά, το κάλιο εμφανίζεται οπτικά (όχι κρυμμένο σε μικρό text). Αν έχει διαβήτη, ο γλυκαιμικός δείκτης είναι ορατός.</p>
+
+<h3>Σήμα 3 — Greek food first</h3>
+<p>Το module είναι εξαρχής σχεδιασμένο για ελληνική κουζίνα. Φέτα, ταχίνι, σπανακόπιτα, χωριάτικη σαλάτα. Όχι αμερικάνικα brands ή «kale smoothies». Αυτό φαίνεται και στα illustrations/icons (αν χρειαστούν).</p>
+
+<h3>Σήμα 4 — AI χωρίς να φαίνεται AI</h3>
+<p>Το AI υπάρχει αλλά είναι silent. Δεν θέλουμε «ChatGPT-style» chat interfaces. Ο διαιτολόγος πατάει ένα κουμπί, βλέπει αποτέλεσμα. Το AI είναι εργαλείο, όχι personality.</p>
+
+<h3>Σήμα 5 — «Ιατρικό δοκίμιο» χωρίς ψυχρότητα</h3>
+<p>Πρέπει να εμπνέει εμπιστοσύνη όπως ένα ιατρικό πιστοποιητικό, αλλά να είναι ευχάριστο στη χρήση. Όχι όπως ένα HL7 εργαλείο. Όχι όπως ένα wellness app. Κάτι ενδιάμεσο — όπως ένα <strong>premium ιατρικό σημειωματάριο</strong>.</p>
+
+<div class="callout">
+  <div class="callout-title">Ελπίζω να βοηθήσει</div>
+  Αν χρειαστείς διευκρινίσεις, υπάρχουν ήδη working screens που μπορώ να δείξω αν θες. Επίσης, μπορείς να ρωτήσεις για τις τεχνικές δυνατότητες του NGS design system.
+</div>
+
+</body>
+</html>

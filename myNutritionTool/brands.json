@@ -1,0 +1,12 @@
+{
+    "Παιδικό": {
+        "primary": "#d52b2b",
+        "secondary": "#b07049",
+        "logo": null
+    },
+    "σοβαρό": {
+        "primary": "#a07d7d",
+        "secondary": "#8b6d5a",
+        "logo": null
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "Test 1 ": {
+        "c_gender": "Γυναίκα",
+        "c_age": 24,
+        "c_weight": 50.0,
+        "c_height": 175,
+        "c_activity": "Μέτρια (1.55)",
+        "c_target_cals": 2000,
+        "c_protein_g": 1.8,
+        "c_fat_percent": 30,
+        "c_history": "Χοληστερίνη",
+        "c_dislikes": ""
+    },
+    "Μαρία": {
+        "c_gender": "Γυναίκα",
+        "c_age": 50,
+        "c_weight": 103.0,
+        "c_height": 160,
+        "c_activity": "Μέτρια (1.55)",
+        "c_target_cals": 1880,
+        "c_protein_g": 1.75,
+        "c_fat_percent": 30,
+        "c_history": "",
+        "c_dislikes": ""
+    }
+}

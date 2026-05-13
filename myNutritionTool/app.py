@@ -461,7 +461,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ================= API & MODELS =================
-API_KEY = "AIzaSyBPSQCauXdLgFJNw11EKivF4tgSLVbqCcY"
+API_KEY = st.secrets["GEMINI_API_KEY"]
 genai.configure(api_key=API_KEY)
 
 FOOD_CATEGORIES = ["Πρωτεΐνες", "Λίπη", "Υδατάνθρακες", "Φρέσκα τρόφιμα (Λαχανικά/Φρούτα)", "Γαλακτοκομικά", "Βότανα & Μπαχαρικά", "Ελληνικά Πιάτα", "Σνακ & Ροφήματα", "Ροφήματα", "Αλκοολούχα", "Έτοιμα/Μαγειρευτά", "Συνταγές", "Άλλο"]
